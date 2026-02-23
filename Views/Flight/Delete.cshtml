@@ -1,0 +1,29 @@
+@model Flight.Models.FlightItem
+
+@{
+    ViewData["Title"] = "Delete Flight";
+}
+
+<h2>Delete Flight</h2>
+
+<h4>Are you sure you want to delete this flight?</h4>
+
+<div>
+    <p><strong>@Model.FlightNumber</strong></p>
+    <p>@Model.From → @Model.To</p>
+    <p>@Model.Date?.ToShortDateString()</p>
+    <p>$@Model.Price</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="FlightItemId" />
+    <button type="submit"
+            class="btn btn-danger">
+        Delete
+    </button>
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
